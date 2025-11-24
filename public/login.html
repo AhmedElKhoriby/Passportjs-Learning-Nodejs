@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚪 تسجيل الدخول - Passport.js Tutorial</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="auth-page">
+      <div class="auth-container">
+        <!-- Logo & Back -->
+        <div class="auth-header">
+          <a href="/" class="back-link">← العودة للرئيسية</a>
+          <div class="auth-logo">
+            <h1>🔐</h1>
+            <h2>تسجيل الدخول</h2>
+            <p>مرحباً بعودتك!</p>
+          </div>
+        </div>
+
+        <!-- Alert Messages -->
+        <div id="alert" class="alert" style="display: none"></div>
+
+        <!-- OAuth Buttons -->
+        <div class="oauth-section">
+          <button onclick="loginWith('google')" class="oauth-btn google">
+            <span class="oauth-icon">🌐</span>
+            <span>تسجيل الدخول بـ Google</span>
+          </button>
+          <button onclick="loginWith('facebook')" class="oauth-btn facebook">
+            <span class="oauth-icon">📘</span>
+            <span>تسجيل الدخول بـ Facebook</span>
+          </button>
+          <button onclick="loginWith('github')" class="oauth-btn github">
+            <span class="oauth-icon">🐙</span>
+            <span>تسجيل الدخول بـ GitHub</span>
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="divider">
+          <span>أو باستخدام البريد الإلكتروني</span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form">
+          <div class="form-group">
+            <label for="email">البريد الإلكتروني</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="example@email.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">كلمة المرور</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              required
+              minlength="6"
+            />
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox">
+              <input type="checkbox" name="remember" />
+              <span>تذكرني</span>
+            </label>
+            <a href="/forgot-password.html" class="link">نسيت كلمة المرور؟</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <span class="btn-text">تسجيل الدخول</span>
+            <span class="spinner" style="display: none">⏳</span>
+          </button>
+        </form>
+
+        <!-- Footer Links -->
+        <div class="auth-footer">
+          <p>
+            ليس لديك حساب؟ <a href="/register.html" class="link">سجّل الآن</a>
+          </p>
+        </div>
+
+        <!-- JWT Token Info (للتطوير فقط) -->
+        <div id="tokenInfo" class="token-info" style="display: none">
+          <h4>🎫 JWT Token (للاختبار)</h4>
+          <textarea id="tokenDisplay" readonly></textarea>
+          <button onclick="copyToken()" class="btn btn-secondary btn-sm">
+            نسخ Token
+          </button>
+        </div>
+      </div>
+
+      <!-- Demo Credentials -->
+      <div class="demo-credentials">
+        <h4>🧪 حسابات تجريبية</h4>
+        <div class="credential-card">
+          <p><strong>Admin:</strong></p>
+          <p>Email: admin@example.com</p>
+          <p>Password: admin123</p>
+          <button
+            onclick="fillCredentials('admin@example.com', 'admin123')"
+            class="btn btn-sm"
+          >
+            استخدام
+          </button>
+        </div>
+        <div class="credential-card">
+          <p><strong>User:</strong></p>
+          <p>Email: user@example.com</p>
+          <p>Password: user123</p>
+          <button
+            onclick="fillCredentials('user@example.com', 'user123')"
+            class="btn btn-sm"
+          >
+            استخدام
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script>
+      // Login form handler
+      document
+        .getElementById('loginForm')
+        .addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          const form = e.target;
+          const submitBtn = form.querySelector('button[type="submit"]');
+          const btnText = submitBtn.querySelector('.btn-text');
+          const spinner = submitBtn.querySelector('.spinner');
+
+          // Disable form
+          submitBtn.disabled = true;
+          btnText.style.display = 'none';
+          spinner.style.display = 'inline-block';
+
+          try {
+            const formData = {
+              email: form.email.value,
+              password: form.password.value,
+            };
+
+            const response = await fetch('/auth/login', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(formData),
+              credentials: 'include', // للـ cookies
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+              // Success
+              showAlert('✅ تم تسجيل الدخول بنجاح!', 'success');
+
+              // عرض الـ token (للاختبار)
+              if (data.token) {
+                document.getElementById('tokenInfo').style.display = 'block';
+                document.getElementById('tokenDisplay').value = data.token;
+
+                // حفظ في localStorage (للاختبار فقط)
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+              }
+
+              // Redirect بعد ثانيتين
+              setTimeout(() => {
+                window.location.href = '/dashboard.html';
+              }, 2000);
+            } else {
+              // Error
+              showAlert(
+                '❌ ' + (data.message || 'خطأ في تسجيل الدخول'),
+                'error'
+              );
+            }
+          } catch (error) {
+            console.error('Login error:', error);
+            showAlert('❌ خطأ في الاتصال بالسيرفر', 'error');
+          } finally {
+            // Enable form
+            submitBtn.disabled = false;
+            btnText.style.display = 'inline-block';
+            spinner.style.display = 'none';
+          }
+        });
+
+      // OAuth login
+      function loginWith(provider) {
+        // إعادة توجيه لمسار OAuth
+        window.location.href = `/auth/${provider}`;
+      }
+
+      // Fill demo credentials
+      function fillCredentials(email, password) {
+        document.getElementById('email').value = email;
+        document.getElementById('password').value = password;
+      }
+
+      // Copy token
+      function copyToken() {
+        const tokenDisplay = document.getElementById('tokenDisplay');
+        tokenDisplay.select();
+        document.execCommand('copy');
+        showAlert('✅ تم نسخ الـ Token!', 'success');
+      }
+
+      // Show alert
+      function showAlert(message, type) {
+        const alert = document.getElementById('alert');
+        alert.textContent = message;
+        alert.className = `alert alert-${type}`;
+        alert.style.display = 'block';
+
+        setTimeout(() => {
+          alert.style.display = 'none';
+        }, 5000);
+      }
+
+      // Check if already logged in
+      window.addEventListener('load', async () => {
+        try {
+          const response = await fetch('/auth/check', {
+            credentials: 'include',
+          });
+          const data = await response.json();
+
+          if (data.isAuthenticated) {
+            showAlert('أنت مسجل الدخول مسبقاً. جارٍ التحويل...', 'info');
+            setTimeout(() => {
+              window.location.href = '/dashboard.html';
+            }, 1500);
+          }
+        } catch (error) {
+          console.error('Check auth error:', error);
+        }
+      });
+    </script>
+  </body>
+</html>

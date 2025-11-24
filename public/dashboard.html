@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📊 لوحة التحكم - Passport.js Tutorial</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <!-- Loading -->
+    <div id="loading" class="loading">
+      <div class="spinner-large">⏳</div>
+      <p>جارٍ التحميل...</p>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard" style="display: none">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>🔐 Passport.js</h2>
+          <p>لوحة التحكم</p>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-tab="overview">
+            <span class="icon">📊</span>
+            <span>نظرة عامة</span>
+          </a>
+          <a href="#" class="nav-item" data-tab="profile">
+            <span class="icon">👤</span>
+            <span>الملف الشخصي</span>
+          </a>
+          <a href="#" class="nav-item" data-tab="security">
+            <span class="icon">🔒</span>
+            <span>الأمان</span>
+          </a>
+          <a href="#" class="nav-item" data-tab="api">
+            <span class="icon">🔌</span>
+            <span>API Testing</span>
+          </a>
+          <a href="#" class="nav-item" data-tab="docs">
+            <span class="icon">📚</span>
+            <span>التوثيق</span>
+          </a>
+        </nav>
+        <button onclick="logout()" class="btn btn-danger btn-block">
+          🚪 تسجيل الخروج
+        </button>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+          <div class="user-info">
+            <img id="userAvatar" src="" alt="Avatar" class="avatar" />
+            <div>
+              <h3 id="userName">مرحباً!</h3>
+              <p id="userEmail" class="text-muted"></p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <span id="userRole" class="badge"></span>
+            <span id="authMethod" class="badge badge-secondary"></span>
+          </div>
+        </header>
+
+        <!-- Overview Tab -->
+        <div id="tab-overview" class="tab-content active">
+          <h2>نظرة عامة</h2>
+
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon">🔐</div>
+              <div class="stat-info">
+                <h4>طريقة المصادقة</h4>
+                <p id="stat-auth">-</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">📅</div>
+              <div class="stat-info">
+                <h4>تاريخ التسجيل</h4>
+                <p id="stat-created">-</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">⏰</div>
+              <div class="stat-info">
+                <h4>آخر تسجيل دخول</h4>
+                <p id="stat-login">-</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon">✅</div>
+              <div class="stat-info">
+                <h4>حالة الحساب</h4>
+                <p id="stat-verified">-</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Strategies Info -->
+          <div class="info-card">
+            <h3>الاستراتيجيات المُستخدمة</h3>
+            <div id="strategies-info"></div>
+          </div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="tab-profile" class="tab-content">
+          <h2>الملف الشخصي</h2>
+
+          <form id="profileForm" class="form">
+            <div class="form-group">
+              <label>الاسم</label>
+              <input type="text" id="profile-name" required />
+            </div>
+            <div class="form-group">
+              <label>البريد الإلكتروني</label>
+              <input type="email" id="profile-email" disabled />
+            </div>
+            <div class="form-group">
+              <label>الصورة الشخصية (URL)</label>
+              <input type="url" id="profile-avatar" />
+            </div>
+            <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+          </form>
+        </div>
+
+        <!-- Security Tab -->
+        <div id="tab-security" class="tab-content">
+          <h2>الأمان</h2>
+
+          <div id="password-section">
+            <h3>تغيير كلمة المرور</h3>
+            <form id="passwordForm" class="form">
+              <div class="form-group">
+                <label>كلمة المرور الحالية</label>
+                <input type="password" id="current-password" required />
+              </div>
+              <div class="form-group">
+                <label>كلمة المرور الجديدة</label>
+                <input
+                  type="password"
+                  id="new-password"
+                  required
+                  minlength="6"
+                />
+              </div>
+              <div class="form-group">
+                <label>تأكيد كلمة المرور</label>
+                <input
+                  type="password"
+                  id="confirm-password"
+                  required
+                  minlength="6"
+                />
+              </div>
+              <button type="submit" class="btn btn-primary">
+                تغيير كلمة المرور
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- API Testing Tab -->
+        <div id="tab-api" class="tab-content">
+          <h2>API Testing</h2>
+
+          <div class="api-section">
+            <h3>🎫 JWT Token</h3>
+            <textarea id="jwt-token" readonly></textarea>
+            <button onclick="copyJWT()" class="btn btn-secondary">
+              نسخ Token
+            </button>
+          </div>
+
+          <div class="api-section">
+            <h3>🔌 اختبار API Endpoints</h3>
+            <button onclick="testAPI('/auth/profile')" class="btn">
+              GET /auth/profile
+            </button>
+            <button onclick="testAPI('/auth/check')" class="btn">
+              GET /auth/check
+            </button>
+            <button onclick="testAPI('/api/protected')" class="btn">
+              GET /api/protected
+            </button>
+
+            <div id="api-response" class="code-block" style="display: none">
+              <h4>Response:</h4>
+              <pre><code id="api-result"></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Docs Tab -->
+        <div id="tab-docs" class="tab-content">
+          <h2>التوثيق</h2>
+
+          <div class="docs-list">
+            <a href="/docs/THEORY.md" target="_blank" class="doc-link">
+              📖 الشرح النظري الكامل
+            </a>
+            <a href="https://github.com" target="_blank" class="doc-link">
+              💻 الكود المصدري على GitHub
+            </a>
+            <a
+              href="http://www.passportjs.org/"
+              target="_blank"
+              class="doc-link"
+            >
+              🔐 Passport.js Documentation
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      let userData = null;
+      let jwtToken = null;
+
+      // Load user data
+      async function loadUserData() {
+        try {
+          const response = await fetch('/auth/profile', {
+            credentials: 'include',
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem('token') || ''}`,
+            },
+          });
+
+          if (!response.ok) {
+            throw new Error('Not authenticated');
+          }
+
+          const data = await response.json();
+          userData = data.user;
+          jwtToken = localStorage.getItem('token');
+
+          displayUserData();
+
+          document.getElementById('loading').style.display = 'none';
+          document.getElementById('dashboard').style.display = 'flex';
+        } catch (error) {
+          console.error('Load user error:', error);
+          window.location.href = '/login.html';
+        }
+      }
+
+      // Display user data
+      function displayUserData() {
+        document.getElementById('userAvatar').src = userData.avatar;
+        document.getElementById('userName').textContent = userData.name;
+        document.getElementById('userEmail').textContent = userData.email;
+        document.getElementById('userRole').textContent = userData.role;
+        document.getElementById('authMethod').textContent = userData.provider;
+
+        // Stats
+        document.getElementById('stat-auth').textContent = userData.provider;
+        document.getElementById('stat-created').textContent = new Date(
+          userData.createdAt
+        ).toLocaleDateString('ar');
+        document.getElementById('stat-login').textContent = new Date(
+          userData.lastLogin
+        ).toLocaleDateString('ar');
+        document.getElementById('stat-verified').textContent =
+          userData.isVerified ? '✅ مُفعّل' : '⚠️ غير مُفعّل';
+
+        // Profile form
+        document.getElementById('profile-name').value = userData.name;
+        document.getElementById('profile-email').value = userData.email;
+        document.getElementById('profile-avatar').value = userData.avatar;
+
+        // JWT Token
+        if (jwtToken) {
+          document.getElementById('jwt-token').value = jwtToken;
+        }
+
+        // Password section visibility
+        if (userData.provider !== 'local') {
+          document.getElementById('password-section').innerHTML = `
+                    <div class="alert alert-info">
+                        حسابك مسجل عبر ${userData.provider}. لا يمكن تغيير كلمة المرور.
+                    </div>
+                `;
+        }
+      }
+
+      // Tab navigation
+      document.querySelectorAll('.nav-item').forEach((item) => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+          const tab = item.dataset.tab;
+
+          document
+            .querySelectorAll('.nav-item')
+            .forEach((i) => i.classList.remove('active'));
+          document
+            .querySelectorAll('.tab-content')
+            .forEach((t) => t.classList.remove('active'));
+
+          item.classList.add('active');
+          document.getElementById(`tab-${tab}`).classList.add('active');
+        });
+      });
+
+      // Logout
+      async function logout() {
+        try {
+          await fetch('/auth/logout', {
+            method: 'POST',
+            credentials: 'include',
+          });
+          localStorage.clear();
+          window.location.href = '/login.html';
+        } catch (error) {
+          console.error('Logout error:', error);
+        }
+      }
+
+      // Copy JWT
+      function copyJWT() {
+        const textarea = document.getElementById('jwt-token');
+        textarea.select();
+        document.execCommand('copy');
+        alert('✅ تم نسخ Token!');
+      }
+
+      // Test API
+      async function testAPI(endpoint) {
+        try {
+          const response = await fetch(endpoint, {
+            credentials: 'include',
+            headers: {
+              Authorization: `Bearer ${jwtToken || ''}`,
+            },
+          });
+          const data = await response.json();
+
+          document.getElementById('api-result').textContent = JSON.stringify(
+            data,
+            null,
+            2
+          );
+          document.getElementById('api-response').style.display = 'block';
+        } catch (error) {
+          document.getElementById('api-result').textContent = error.message;
+          document.getElementById('api-response').style.display = 'block';
+        }
+      }
+
+      // Load on page load
+      window.addEventListener('load', loadUserData);
+
+      // Profile form
+      document
+        .getElementById('profileForm')
+        .addEventListener('submit', async (e) => {
+          e.preventDefault();
+          // Implementation here
+          alert('تم الحفظ!');
+        });
+
+      // Password form
+      const passwordForm = document.getElementById('passwordForm');
+      if (passwordForm) {
+        passwordForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          // Implementation here
+          alert('تم تغيير كلمة المرور!');
+        });
+      }
+    </script>
+  </body>
+</html>

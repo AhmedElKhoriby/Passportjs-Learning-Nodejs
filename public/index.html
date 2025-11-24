@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🔐 Passport.js Tutorial - الصفحة الرئيسية</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <!-- 🎨 Header -->
+    <header class="header">
+      <div class="container">
+        <div class="logo">
+          <h1>🔐 Passport.js</h1>
+          <p>دليل شامل للمصادقة في Node.js</p>
+        </div>
+        <nav class="nav">
+          <a href="/" class="nav-link active">الرئيسية</a>
+          <a href="/login.html" class="nav-link">تسجيل الدخول</a>
+          <a href="/register.html" class="nav-link">تسجيل جديد</a>
+          <a href="/dashboard.html" class="nav-link">لوحة التحكم</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- 🎯 Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h2 class="hero-title">تعلم المصادقة الاحترافية مع Passport.js</h2>
+          <p class="hero-description">
+            دليل عملي شامل يغطي جميع طرق المصادقة: Local، JWT، OAuth (Google،
+            Facebook، GitHub)
+          </p>
+          <div class="hero-buttons">
+            <a href="/register.html" class="btn btn-primary">ابدأ الآن</a>
+            <a href="#features" class="btn btn-secondary">اعرف المزيد</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="code-snippet">
+            <div class="code-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="filename">passport-config.js</span>
+            </div>
+            <pre><code>// 🔐 تكوين Passport.js
+passport.use(new LocalStrategy(
+  async (email, password, done) => {
+    const user = await User.findOne({ email });
+    if (!user) return done(null, false);
+    
+    const isMatch = await user.comparePassword(password);
+    return done(null, isMatch ? user : false);
+  }
+));</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✨ Features Section -->
+    <section id="features" class="features">
+      <div class="container">
+        <h2 class="section-title">المميزات</h2>
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <div class="feature-card">
+            <div class="feature-icon">🔑</div>
+            <h3>Local Authentication</h3>
+            <p>
+              مصادقة تقليدية باستخدام البريد الإلكتروني وكلمة المرور مع تشفير
+              bcrypt
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="feature-card">
+            <div class="feature-icon">🎫</div>
+            <h3>JWT Tokens</h3>
+            <p>مصادقة Stateless مثالية لـ REST APIs وتطبيقات Mobile</p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>OAuth 2.0</h3>
+            <p>تسجيل الدخول بنقرة واحدة عبر Google، Facebook، وGitHub</p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>أمان عالي</h3>
+            <p>حماية من CSRF، XSS، Rate Limiting، وأفضل ممارسات الأمان</p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>شرح مفصّل</h3>
+            <p>كومنتات عربية شاملة تشرح كل سطر وكل قرار تصميمي</p>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>جاهز للإنتاج</h3>
+            <p>كود احترافي يمكن استخدامه مباشرة في مشاريع حقيقية</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🎯 Strategies Section -->
+    <section class="strategies">
+      <div class="container">
+        <h2 class="section-title">الاستراتيجيات المدعومة</h2>
+        <div class="strategies-grid">
+          <!-- Local Strategy -->
+          <div class="strategy-card">
+            <div class="strategy-header local">
+              <h3>🔐 Local Strategy</h3>
+            </div>
+            <div class="strategy-body">
+              <ul class="strategy-list">
+                <li>✅ مصادقة تقليدية</li>
+                <li>✅ تشفير bcrypt</li>
+                <li>✅ Session-based</li>
+                <li>✅ تحكم كامل</li>
+              </ul>
+              <div class="strategy-code">
+                <code>POST /auth/login</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- JWT Strategy -->
+          <div class="strategy-card">
+            <div class="strategy-header jwt">
+              <h3>🎫 JWT Strategy</h3>
+            </div>
+            <div class="strategy-body">
+              <ul class="strategy-list">
+                <li>✅ Stateless</li>
+                <li>✅ Token-based</li>
+                <li>✅ للـ APIs</li>
+                <li>✅ Mobile-friendly</li>
+              </ul>
+              <div class="strategy-code">
+                <code>Authorization: Bearer token</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Google OAuth -->
+          <div class="strategy-card">
+            <div class="strategy-header google">
+              <h3>🌐 Google OAuth</h3>
+            </div>
+            <div class="strategy-body">
+              <ul class="strategy-list">
+                <li>✅ تسجيل سريع</li>
+                <li>✅ لا كلمات مرور</li>
+                <li>✅ موثوق وآمن</li>
+                <li>✅ Profile data</li>
+              </ul>
+              <div class="strategy-code">
+                <code>GET /auth/google</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Facebook OAuth -->
+          <div class="strategy-card">
+            <div class="strategy-header facebook">
+              <h3>📘 Facebook OAuth</h3>
+            </div>
+            <div class="strategy-body">
+              <ul class="strategy-list">
+                <li>✅ واسع الانتشار</li>
+                <li>✅ Social login</li>
+                <li>✅ User data</li>
+                <li>✅ سهل الاستخدام</li>
+              </ul>
+              <div class="strategy-code">
+                <code>GET /auth/facebook</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- GitHub OAuth -->
+          <div class="strategy-card">
+            <div class="strategy-header github">
+              <h3>🐙 GitHub OAuth</h3>
+            </div>
+            <div class="strategy-body">
+              <ul class="strategy-list">
+                <li>✅ للمطورين</li>
+                <li>✅ Repo access</li>
+                <li>✅ Developer data</li>
+                <li>✅ سريع وآمن</li>
+              </ul>
+              <div class="strategy-code">
+                <code>GET /auth/github</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Custom -->
+          <div class="strategy-card">
+            <div class="strategy-header custom">
+              <h3>🔧 Custom Strategy</h3>
+            </div>
+            <div class="strategy-body">
+              <ul class="strategy-list">
+                <li>✅ قابل للتوسع</li>
+                <li>✅ استراتيجيات مخصصة</li>
+                <li>✅ 500+ strategy</li>
+                <li>✅ مرن جداً</li>
+              </ul>
+              <div class="strategy-code">
+                <code>passport.use(new CustomStrategy())</code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📚 Documentation Section -->
+    <section class="documentation">
+      <div class="container">
+        <h2 class="section-title">التوثيق والموارد</h2>
+        <div class="docs-grid">
+          <a href="/docs/THEORY.md" class="doc-card">
+            <div class="doc-icon">📖</div>
+            <h3>الشرح النظري</h3>
+            <p>مفاهيم، مميزات، عيوب، وtradeoffs</p>
+          </a>
+          <a
+            href="https://github.com/yourusername/passportjs-tutorial"
+            class="doc-card"
+          >
+            <div class="doc-icon">💻</div>
+            <h3>الكود المصدري</h3>
+            <p>جميع الملفات مع شرح مفصّل</p>
+          </a>
+          <a href="/api-docs" class="doc-card">
+            <div class="doc-icon">🔌</div>
+            <h3>API Documentation</h3>
+            <p>جميع endpoints مع أمثلة</p>
+          </a>
+          <a href="#" class="doc-card">
+            <div class="doc-icon">🎥</div>
+            <h3>فيديوهات تعليمية</h3>
+            <p>شرح فيديو خطوة بخطوة</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🚀 CTA Section -->
+    <section class="cta">
+      <div class="container">
+        <h2>جاهز للبدء؟</h2>
+        <p>سجّل الآن وجرّب جميع الاستراتيجيات</p>
+        <div class="cta-buttons">
+          <a href="/register.html" class="btn btn-primary btn-large"
+            >إنشاء حساب</a
+          >
+          <a href="/login.html" class="btn btn-secondary btn-large">لدي حساب</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 📝 Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>🔐 Passport.js Tutorial</h4>
+            <p>دليل شامل للمصادقة في Node.js</p>
+          </div>
+          <div class="footer-section">
+            <h4>روابط سريعة</h4>
+            <ul>
+              <li><a href="/">الرئيسية</a></li>
+              <li><a href="/login.html">تسجيل الدخول</a></li>
+              <li><a href="/register.html">تسجيل جديد</a></li>
+              <li><a href="/docs/THEORY.md">التوثيق</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>موارد</h4>
+            <ul>
+              <li>
+                <a href="http://www.passportjs.org/" target="_blank"
+                  >Passport.js</a
+                >
+              </li>
+              <li>
+                <a href="https://expressjs.com/" target="_blank">Express.js</a>
+              </li>
+              <li><a href="https://nodejs.org/" target="_blank">Node.js</a></li>
+              <li><a href="https://github.com/" target="_blank">GitHub</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>تواصل معنا</h4>
+            <div class="social-links">
+              <a href="#" title="GitHub">🐙</a>
+              <a href="#" title="Twitter">🐦</a>
+              <a href="#" title="LinkedIn">💼</a>
+              <a href="#" title="Email">📧</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 Passport.js Tutorial. مشروع تعليمي مفتوح المصدر.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+  </body>
+</html>
